@@ -1,0 +1,39 @@
+version: "3"
+services:
+    web:
+        image: php:apache
+        volumes:
+            - ./src:/var/www/html/
+        ports:
+            - "80:80"
+
+    db:
+        image: mariadb:latest
+        # image: mysql:latest
+        volumes:
+            - db_data:/var/lib/mysql
+        ports:
+            # jika pakai Codeigniter 4 tanpa DB_HOST
+            # - "3306:3306"  # <- tambahkan ini agar bisa diakses dari lokal
+            # jika pakai laravel 12.20.1
+            - "127.0.0.1:3306:3306"
+        environment:
+            MYSQL_ROOT_PASSWORD: wBVKCjPMNn2k
+            MYSQL_DATABASE: mydatabase
+            MYSQL_USER: myuser
+            MYSQL_PASSWORD: mypassword
+
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin
+        ports:
+            - "8001:80"
+        environment:
+            PMA_HOST: db
+            # jangan pake username kalo masih awal matikan PMA_USER
+            # PMA_USER: myuser     # <-- tambahkan ini untuk default username
+            MYSQL_ROOT_PASSWORD: wBVKCjPMNn2k
+        depends_on:
+            - db
+
+volumes:
+    db_data:
